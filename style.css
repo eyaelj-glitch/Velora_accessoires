@@ -1,0 +1,512 @@
+        :root {
+            --creme:     #f5f0e8;
+            --creme-2:   #ede8dc;
+            --creme-3:   #e0d8cc;
+            --beige:     #d9ccb8;
+            --gold:      #b8954a;
+            --gold-light:#d4af6e;
+            --gold-dark: #8c6e30;
+            --brun:      #6b5740;
+            --noir:      #1a1410;
+            --gris:      #7a6e64;
+            --blanc:     #fdfaf5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--blanc);
+            color: var(--noir);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(253,250,245,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--creme-3);
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.1rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gris);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: var(--noir);
+            text-decoration: none;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .logo-diamond { color: var(--gold); font-size: 1rem; margin-bottom: 0.15rem; }
+
+        .panier-btn {
+            background: var(--gold);
+            color: white;
+            padding: 0.65rem 1.6rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 500;
+        }
+
+        .panier-btn:hover { background: var(--gold-dark); }
+
+        .panier-count {
+            background: white;
+            color: var(--gold);
+            border-radius: 50%;
+            width: 18px; height: 18px;
+            font-size: 0.62rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero {
+            margin-top: 72px;
+            position: relative;
+            width: 100%;
+            height: auto;
+            min-height: 520px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+        }
+
+        /* ═══ IMAGE HERO — full background cover ═══ */
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ghost block bech el hero yakhod nafes height el photo */
+        .hero-image-sizer {
+            display: block;
+            width: 100%;
+            height: auto;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+
+
+
+        .hero-image img.hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+        }
+
+        /* subtle dark gradient at bottom for text readability */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.08) 0%,
+                rgba(0,0,0,0.0) 40%,
+                rgba(0,0,0,0.45) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 3rem 4rem;
+            max-width: 600px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-title em { font-style: italic; color: var(--gold-light); }
+
+        .hero-sub {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.82);
+            letter-spacing: 0.1em;
+            margin-bottom: 2.2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            background: var(--gold);
+            color: white;
+            padding: 0.9rem 2.8rem;
+            text-decoration: none;
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 500;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .hero-cta:hover { background: var(--gold-dark); }
+
+        /* ── CATEGORIES ── */
+        .categories-bar {
+            background: white;
+            border-top: 1px solid var(--creme-3);
+            border-bottom: 1px solid var(--creme-3);
+            padding: 1.8rem 2.5rem;
+        }
+
+        .categories-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            padding: 1rem 1.8rem;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .cat-item:hover, .cat-item.active {
+            border-color: var(--gold-light);
+            background: var(--creme);
+        }
+
+        /* ═══ IMAGE CATEGORIE — hoti src mta3ek hena ═══ */
+        .cat-icon {
+            width: 58px; height: 58px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--creme);
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .cat-item.active .cat-icon,
+        .cat-item:hover .cat-icon {
+            border-color: var(--gold-light);
+        }
+
+        .cat-icon img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .cat-nom {
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gris);
+            font-weight: 500;
+        }
+
+        .cat-item.active .cat-nom,
+        .cat-item:hover .cat-nom { color: var(--gold); }
+
+        /* ── FILTRES GENRE ── */
+        .filtres-genre {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.8rem 2.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .genre-btn {
+            background: none;
+            border: 1px solid var(--creme-3);
+            color: var(--gris);
+            padding: 0.5rem 1.4rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .genre-btn:hover, .genre-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+
+        /* ── PRODUITS ── */
+        .produits-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2.5rem 5rem;
+        }
+
+        .produits-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--creme-3);
+        }
+
+        .produits-count {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gris);
+        }
+
+        .produits-count span { color: var(--gold); font-weight: 600; }
+
+        /* ── GRID ── */
+        .produits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: white;
+            border: 1px solid var(--creme-3);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .card:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 12px 35px rgba(184,149,74,0.13);
+            transform: translateY(-5px);
+        }
+
+        .card:nth-child(1){animation-delay:0.05s}
+        .card:nth-child(2){animation-delay:0.10s}
+        .card:nth-child(3){animation-delay:0.15s}
+        .card:nth-child(4){animation-delay:0.20s}
+        .card:nth-child(5){animation-delay:0.25s}
+        .card:nth-child(6){animation-delay:0.30s}
+        .card:nth-child(7){animation-delay:0.35s}
+        .card:nth-child(8){animation-delay:0.40s}
+        .card:nth-child(9){animation-delay:0.45s}
+        .card:nth-child(10){animation-delay:0.50s}
+
+        /* ═══ IMAGE PRODUIT — hoti src mta3ek hena ═══ */
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--creme);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .card:hover .card-img img { transform: scale(1.07); }
+
+        .badge-genre {
+            position: absolute;
+            top: 0.75rem; right: 0.75rem;
+            background: white;
+            border: 1px solid var(--beige);
+            color: var(--brun);
+            font-size: 0.54rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            font-weight: 500;
+        }
+
+        .card-body { padding: 1.3rem 1.5rem 1.5rem; }
+
+        .card-categorie {
+            font-size: 0.59rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .card-nom {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--noir);
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.69rem;
+            color: var(--gris);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .divider { height: 1px; background: var(--creme-3); margin-bottom: 1.2rem; }
+
+        .card-footer { display: flex; align-items: center; justify-content: space-between; }
+
+        .card-prix {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 400;
+            color: var(--noir);
+        }
+
+        .card-prix small {
+            font-family: 'Jost', sans-serif;
+            font-size: 0.62rem;
+            color: var(--gris);
+            margin-left: 0.2rem;
+        }
+
+        .btn-ajouter {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.55rem 1.1rem;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.62rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .btn-ajouter:hover { background: var(--gold); color: white; }
+
+        .stock-low { font-size: 0.58rem; color: #c0392b; margin-top: 0.2rem; }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem; right: 2rem;
+            background: var(--noir);
+            color: white;
+            padding: 1rem 1.8rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.35s;
+            z-index: 9999;
+            pointer-events: none;
+            border-left: 3px solid var(--gold);
+        }
+
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--creme);
+            border-top: 1px solid var(--creme-3);
+            padding: 3rem 2.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--noir);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .gold-line { width: 50px; height: 1px; background: var(--gold); margin: 1rem auto; }
+
+        .footer-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gris);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+  
